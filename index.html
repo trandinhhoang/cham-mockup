@@ -39,11 +39,11 @@ code{font-family:var(--mono);font-size:1.1rem;padding:10px 14px;border:1px dashe
 <div class="wrap">
   <div>
     <h1>Chấm ảnh chăn thêu</h1>
-    <p class="sub">Có 13 cặp ảnh, mỗi cặp là cùng một mẫu thêu "Olivia" làm theo hai cách. Bấm vào ảnh bạn thấy <b>giống ảnh chụp chăn thêu thật hơn</b>. Mất khoảng 2 phút, không cần đăng nhập.</p>
+    <p class="sub">Có 12 cặp ảnh, mỗi cặp là cùng một mẫu thêu "Olivia" làm theo hai cách. Bấm vào ảnh bạn thấy <b>giống ảnh chụp chăn thêu thật hơn</b>. Mất khoảng 2 phút, không cần đăng nhập.</p>
   </div>
 
   <section id="vote" class="card" aria-live="polite">
-    <div class="row"><span class="scene" id="sceneTag">—</span><span class="status" id="count">0 / 13</span></div>
+    <div class="row"><span class="scene" id="sceneTag">—</span><span class="status" id="count">0 / 12</span></div>
     <div class="bar" aria-hidden="true"><i id="prog"></i></div>
     <p class="q">Ảnh nào giống ảnh chụp chăn thêu thật hơn?</p>
     <div class="pair" id="pair"></div>
@@ -64,7 +64,7 @@ code{font-family:var(--mono);font-size:1.1rem;padding:10px 14px;border:1px dashe
   </section>
 </div>
 <script>
-const DATA = {"items":[{"id":"a12848f2","scene":"basket"},{"id":"c488df27","scene":"basket"},{"id":"a4625231","scene":"basket"},{"id":"dab5b4b4","scene":"basket"},{"id":"8698f620","scene":"closeup"},{"id":"89738969","scene":"closeup"},{"id":"1f6b3359","scene":"closeup"},{"id":"1ee31b20","scene":"crib"},{"id":"f8a9719b","scene":"crib"},{"id":"28ad0687","scene":"zoom"},{"id":"bb0a8595","scene":"zoom"},{"id":"6cb29dd6","scene":"zoom"}],"pairs":[{"id":"a12848f2-c488df27","scene":"basket","a":"a12848f2","b":"c488df27"},{"id":"a12848f2-a4625231","scene":"basket","a":"a12848f2","b":"a4625231"},{"id":"a12848f2-dab5b4b4","scene":"basket","a":"a12848f2","b":"dab5b4b4"},{"id":"c488df27-a4625231","scene":"basket","a":"c488df27","b":"a4625231"},{"id":"c488df27-dab5b4b4","scene":"basket","a":"c488df27","b":"dab5b4b4"},{"id":"a4625231-dab5b4b4","scene":"basket","a":"a4625231","b":"dab5b4b4"},{"id":"8698f620-89738969","scene":"closeup","a":"8698f620","b":"89738969"},{"id":"8698f620-1f6b3359","scene":"closeup","a":"8698f620","b":"1f6b3359"},{"id":"89738969-1f6b3359","scene":"closeup","a":"89738969","b":"1f6b3359"},{"id":"1ee31b20-f8a9719b","scene":"crib","a":"1ee31b20","b":"f8a9719b"},{"id":"28ad0687-bb0a8595","scene":"zoom","a":"28ad0687","b":"bb0a8595"},{"id":"28ad0687-6cb29dd6","scene":"zoom","a":"28ad0687","b":"6cb29dd6"},{"id":"bb0a8595-6cb29dd6","scene":"zoom","a":"bb0a8595","b":"6cb29dd6"}]};
+const DATA = {"items":[{"id":"a12848f2","scene":"basket"},{"id":"c488df27","scene":"basket"},{"id":"a4625231","scene":"basket"},{"id":"1ee31b20","scene":"crib"},{"id":"b4a72ad3","scene":"crib"},{"id":"662f57e6","scene":"crib"},{"id":"8698f620","scene":"closeup"},{"id":"89738969","scene":"closeup"},{"id":"1f6b3359","scene":"closeup"},{"id":"28ad0687","scene":"zoom"},{"id":"bb0a8595","scene":"zoom"},{"id":"6cb29dd6","scene":"zoom"}],"pairs":[{"id":"a12848f2-c488df27","scene":"basket","a":"a12848f2","b":"c488df27"},{"id":"a12848f2-a4625231","scene":"basket","a":"a12848f2","b":"a4625231"},{"id":"c488df27-a4625231","scene":"basket","a":"c488df27","b":"a4625231"},{"id":"1ee31b20-b4a72ad3","scene":"crib","a":"1ee31b20","b":"b4a72ad3"},{"id":"1ee31b20-662f57e6","scene":"crib","a":"1ee31b20","b":"662f57e6"},{"id":"b4a72ad3-662f57e6","scene":"crib","a":"b4a72ad3","b":"662f57e6"},{"id":"8698f620-89738969","scene":"closeup","a":"8698f620","b":"89738969"},{"id":"8698f620-1f6b3359","scene":"closeup","a":"8698f620","b":"1f6b3359"},{"id":"89738969-1f6b3359","scene":"closeup","a":"89738969","b":"1f6b3359"},{"id":"28ad0687-bb0a8595","scene":"zoom","a":"28ad0687","b":"bb0a8595"},{"id":"28ad0687-6cb29dd6","scene":"zoom","a":"28ad0687","b":"6cb29dd6"},{"id":"bb0a8595-6cb29dd6","scene":"zoom","a":"bb0a8595","b":"6cb29dd6"}]};
 const SCENES = {basket:"Giỏ cói",closeup:"Cận mặt chăn",crib:"Nôi",zoom:"Phóng to chữ"};
 const el = id => document.getElementById(id);
 function store(k,v){try{v===undefined?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}}
