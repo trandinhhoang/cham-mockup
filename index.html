@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Chấm ảnh chăn thêu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{--bg:#f6f5f7;--panel:#fff;--fg:#1d1a1c;--muted:#6a6368;--line:#e3dee1;--accent:#a3465a;--accent-ink:#fff;
+  --font:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#141113;--panel:#1d191b;--fg:#efe9ec;--muted:#a79da2;--line:#332c30;--accent:#e08a9c;--accent-ink:#1d1a1c;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px;line-height:1.5}
+.wrap{max-width:1000px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left));display:grid;gap:16px}
+h1{font-size:1.35rem;margin:0}
+.sub{color:var(--muted);margin:0;max-width:62ch}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.status{font-family:var(--mono);font-size:.85rem;color:var(--muted)}
+.scene{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden}.bar>i{display:block;height:100%;background:var(--accent);width:0}
+.q{font-weight:600;font-size:1.05rem;margin:0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:640px){.pair{grid-template-columns:1fr}}
+.pick{appearance:none;border:2px solid var(--line);background:var(--panel);border-radius:12px;padding:0;overflow:hidden;cursor:pointer;display:grid;text-align:left;color:inherit;font:inherit;min-width:0}
+.pick img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;background:var(--line)}
+.pick.wide img{aspect-ratio:auto}
+.pick span{padding:10px 14px;font-weight:600}
+.pick:hover,.pick:focus-visible{border-color:var(--accent);outline:none}
+.btn{font:inherit;font-weight:600;border-radius:10px;padding:9px 16px;border:1px solid var(--line);background:var(--panel);color:var(--fg);cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:disabled{opacity:.45}
+code{font-family:var(--mono);font-size:1.1rem;padding:10px 14px;border:1px dashed var(--line);border-radius:8px;user-select:all;word-break:break-all;display:block}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div>
+    <h1>Chấm ảnh chăn thêu</h1>
+    <p class="sub">Có 13 cặp ảnh, mỗi cặp là cùng một mẫu thêu "Olivia" làm theo hai cách. Bấm vào ảnh bạn thấy <b>giống ảnh chụp chăn thêu thật hơn</b>. Mất khoảng 2 phút, không cần đăng nhập.</p>
+  </div>
+
+  <section id="vote" class="card" aria-live="polite">
+    <div class="row"><span class="scene" id="sceneTag">—</span><span class="status" id="count">0 / 13</span></div>
+    <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+    <p class="q">Ảnh nào giống ảnh chụp chăn thêu thật hơn?</p>
+    <div class="pair" id="pair"></div>
+    <div class="row" style="justify-content:flex-start">
+      <button class="btn" id="tie" type="button">Không phân biệt được</button>
+      <button class="btn" id="back" type="button">Chấm lại cặp trước</button>
+    </div>
+  </section>
+
+  <section id="done" class="card" hidden>
+    <h1>Cảm ơn bạn!</h1>
+    <p class="sub">Bạn chép mã dưới đây và gửi lại cho người nhờ bạn chấm (qua Zalo hoặc Messenger) là xong.</p>
+    <code id="myCode">—</code>
+    <div class="row" style="justify-content:flex-start">
+      <button class="btn primary" id="copy" type="button">Chép mã</button>
+      <button class="btn" id="redo" type="button">Chấm lại từ đầu</button>
+    </div>
+  </section>
+</div>
+<script>
+const DATA = {"items":[{"id":"a12848f2","scene":"basket"},{"id":"c488df27","scene":"basket"},{"id":"a4625231","scene":"basket"},{"id":"dab5b4b4","scene":"basket"},{"id":"8698f620","scene":"closeup"},{"id":"89738969","scene":"closeup"},{"id":"1f6b3359","scene":"closeup"},{"id":"1ee31b20","scene":"crib"},{"id":"f8a9719b","scene":"crib"},{"id":"28ad0687","scene":"zoom"},{"id":"bb0a8595","scene":"zoom"},{"id":"6cb29dd6","scene":"zoom"}],"pairs":[{"id":"a12848f2-c488df27","scene":"basket","a":"a12848f2","b":"c488df27"},{"id":"a12848f2-a4625231","scene":"basket","a":"a12848f2","b":"a4625231"},{"id":"a12848f2-dab5b4b4","scene":"basket","a":"a12848f2","b":"dab5b4b4"},{"id":"c488df27-a4625231","scene":"basket","a":"c488df27","b":"a4625231"},{"id":"c488df27-dab5b4b4","scene":"basket","a":"c488df27","b":"dab5b4b4"},{"id":"a4625231-dab5b4b4","scene":"basket","a":"a4625231","b":"dab5b4b4"},{"id":"8698f620-89738969","scene":"closeup","a":"8698f620","b":"89738969"},{"id":"8698f620-1f6b3359","scene":"closeup","a":"8698f620","b":"1f6b3359"},{"id":"89738969-1f6b3359","scene":"closeup","a":"89738969","b":"1f6b3359"},{"id":"1ee31b20-f8a9719b","scene":"crib","a":"1ee31b20","b":"f8a9719b"},{"id":"28ad0687-bb0a8595","scene":"zoom","a":"28ad0687","b":"bb0a8595"},{"id":"28ad0687-6cb29dd6","scene":"zoom","a":"28ad0687","b":"6cb29dd6"},{"id":"bb0a8595-6cb29dd6","scene":"zoom","a":"bb0a8595","b":"6cb29dd6"}]};
+const SCENES = {basket:"Giỏ cói",closeup:"Cận mặt chăn",crib:"Nôi",zoom:"Phóng to chữ"};
+const el = id => document.getElementById(id);
+function store(k,v){try{v===undefined?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}}
+function load(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}}
+let tag = load("tag"); if(!tag){ tag=Math.random().toString(36).slice(2,6).padEnd(4,"0"); store("tag",tag) }
+let picks = load("picks") || {};
+function rng(seed){let h=2166136261;for(const c of seed)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=Math.imul(h^(h>>>15),2246822507);h=Math.imul(h^(h>>>13),3266489909);return((h^=h>>>16)>>>0)/4294967296}}
+const r=rng(tag); const order=DATA.pairs.map(p=>({...p,flip:r()<.5,k:r()})).sort((a,b)=>a.k-b.k);
+// Mã: v1-<1 ký tự mỗi cặp theo thứ tự gốc: a/b thắng, t hoà, x chưa chấm>-<4 ký tự riêng người chấm>
+const code = () => "v1-"+DATA.pairs.map(q=>picks[q.id]===q.a?"a":picks[q.id]===q.b?"b":picks[q.id]==="tie"?"t":"x").join("")+"-"+tag;
+function render(){
+  const done=DATA.pairs.filter(p=>picks[p.id]).length;
+  el("count").textContent=done+" / "+order.length; el("prog").style.width=(100*done/order.length)+"%";
+  if(done>=order.length){ el("vote").hidden=true; el("done").hidden=false; el("myCode").textContent=code(); return }
+  el("vote").hidden=false; el("done").hidden=true;
+  const p=order.find(q=>!picks[q.id]); const [L,R]=p.flip?[p.b,p.a]:[p.a,p.b];
+  el("sceneTag").textContent=SCENES[DATA.items.find(i=>i.id===p.a).scene]||"";
+  const box=el("pair"); box.replaceChildren();
+  [[L,"Ảnh trái"],[R,"Ảnh phải"]].forEach(([id,label])=>{
+    const b=document.createElement("button"); b.type="button"; b.className="pick"+(p.scene==="zoom"?" wide":"");
+    const im=document.createElement("img"); im.src="img/"+id+".jpg"; im.alt=label;
+    const s=document.createElement("span"); s.textContent=label; b.append(im,s);
+    b.addEventListener("click",()=>{picks[p.id]=id; store("picks",picks); render(); window.scrollTo({top:0})}); box.append(b);
+  });
+  el("back").disabled=done===0;
+}
+el("tie").addEventListener("click",()=>{const p=order.find(q=>!picks[q.id]); if(p){picks[p.id]="tie"; store("picks",picks); render()}});
+el("back").addEventListener("click",()=>{const last=[...order].reverse().find(q=>picks[q.id]); if(last){delete picks[last.id]; store("picks",picks); render()}});
+el("redo").addEventListener("click",()=>{picks={}; store("picks",picks); render()});
+el("copy").addEventListener("click",()=>{const t=el("myCode").textContent;
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{el("copy").textContent="Đã chép"},()=>{const rg=document.createRange(); rg.selectNodeContents(el("myCode")); const s=getSelection(); s.removeAllRanges(); s.addRange(rg); el("copy").textContent="Đã bôi đen, bấm sao chép"})});
+document.addEventListener("keydown",e=>{const bs=el("pair").querySelectorAll(".pick"); if(e.key==="ArrowLeft"&&bs[0])bs[0].click(); if(e.key==="ArrowRight"&&bs[1])bs[1].click()});
+render();
+</script>
+</body>
+</html>
